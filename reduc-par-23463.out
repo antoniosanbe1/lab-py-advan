@@ -1,0 +1,30 @@
+Intel(R) Parallel Studio XE 2020 Update 2 for Linux*
+Copyright 2009-2020 Intel Corporation.
+Nodo: mendel | CPUs asignadas: 8
+pid 1730942's current affinity list: 0-79
+value = 100000000
+Time taken by reduction operation using a function: 17.4 s ± 117 ms per loop (mean ± std. dev. of 2 runs, 1 loop each)
+And the result of the sum of numbers in the range [0, value) is: 49999002.87385774
+
+Time taken by reduction operation using numpy.sum(): 64.1 ms ± 1.34 μs per loop (mean ± std. dev. of 2 runs, 10 loops each)
+Now, the result using numpy.sum(): 49999002.873877265 
+ 
+Time taken by reduction operation using numpy.ndarray.sum(): 64.1 ms ± 1.82 μs per loop (mean ± std. dev. of 2 runs, 10 loops each)
+And the mean time per loop: 0.06409811825724318
+Now, the result using numpy.ndarray.sum(): 49999002.873877265
+Time taken by reduc_operation with @njit: 115 ms ± 3.61 μs per loop (mean ± std. dev. of 3 runs, 10 loops each)
+Result: 49999002.87385774
+Time taken by numpy.sum() (referencia): 64.2 ms ± 51.5 μs per loop (mean ± std. dev. of 3 runs, 10 loops each)
+CPUs disponibles: 80 -> se prueba con [1, 2, 4, 8]
+1 núcleos | Pool:  1834.59 ms (speedup 1.00x) | prange: 115.313 ms (speedup 1.00x) | sumas: 49999002.873858 / 49999002.873858
+2 núcleos | Pool:  1495.43 ms (speedup 1.23x) | prange:  59.754 ms (speedup 1.93x) | sumas: 49999002.873876 / 49999002.873876
+4 núcleos | Pool:  1367.15 ms (speedup 1.34x) | prange:  33.142 ms (speedup 3.48x) | sumas: 49999002.873877 / 49999002.873877
+8 núcleos | Pool:  1274.39 ms (speedup 1.44x) | prange:  29.588 ms (speedup 3.90x) | sumas: 49999002.873877 / 49999002.873877
+1 núcleos | Pool (índices):  125.63 ms  vs Pool (datos): 1834.59 ms | suma: 49999002.873858
+2 núcleos | Pool (índices):   69.62 ms  vs Pool (datos): 1495.43 ms | suma: 49999002.873876
+4 núcleos | Pool (índices):   46.51 ms  vs Pool (datos): 1367.15 ms | suma: 49999002.873877
+8 núcleos | Pool (índices):   48.60 ms  vs Pool (datos): 1274.39 ms | suma: 49999002.873877
+
+real	2m9.716s
+user	3m13.540s
+sys	0m18.036s
