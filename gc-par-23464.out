@@ -1,0 +1,30 @@
+Intel(R) Parallel Studio XE 2020 Update 2 for Linux*
+Copyright 2009-2020 Intel Corporation.
+Nodo: mendel | CPUs asignadas: 8
+1000 sequences of length 3000
+(1000, 3000)
+(1000,)
+Sequential encode and GC content     0.019 s
+encoded array: (1000, 3000) uint8 | mean GC: 0.5
+N = 4000 secuencias, LENGTH = 10000 pb, ventana W = 100
+CPUs visibles: 80 -> se prueba con [1, 2, 4, 8]
+Total: 40 millones de bases
+(4000, 10000)
+(4000,)
+Referencia secuencial (NumPy): 0.702 s | GC medio = 0.5000 | perfil (4000, 9901)
+Codificación vectorizada (parte secuencial): 0.163 s
+Numba secuencial: 0.277 s (speedup 2.54x vs referencia)
+Numba prange, 1 hilos: 0.276 s (speedup 1.00x vs 1 hilo, 2.54x vs referencia)
+Numba prange, 2 hilos: 0.216 s (speedup 1.28x vs 1 hilo, 3.25x vs referencia)
+Numba prange, 4 hilos: 0.187 s (speedup 1.48x vs 1 hilo, 3.76x vs referencia)
+Numba prange, 8 hilos: 0.184 s (speedup 1.50x vs 1 hilo, 3.82x vs referencia)
+Pool, 1 procesos: 0.599 s (speedup 1.00x vs 1 proceso, 1.17x vs referencia)
+Pool, 2 procesos: 0.341 s (speedup 1.75x vs 1 proceso, 2.06x vs referencia)
+Pool, 4 procesos: 0.283 s (speedup 2.12x vs 1 proceso, 2.48x vs referencia)
+Pool, 8 procesos: 0.296 s (speedup 2.02x vs 1 proceso, 2.37x vs referencia)
+
+Todas las versiones dan el mismo GC global y el mismo perfil que la referencia.
+
+real	0m15.860s
+user	0m8.172s
+sys	0m3.650s
